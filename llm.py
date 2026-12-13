@@ -145,16 +145,16 @@ def ordered_providers():
     OCTO_LLM_PROVIDER pins a single provider: only it is tried, so
     it is also the only one reported as ready. Otherwise
     OCTO_LLM_ORDER in .env reorders them (comma-separated names).
-    Unknown names are ignored; providers not listed go last.
+    Unknown order names are ignored; unlisted providers go last. An unknown pinned name tries none, rather than silently unpinning.
     """
     _load_dotenv()
     pinned = os.environ.get("OCTO_LLM_PROVIDER", "").strip().lower()
-    if pinned in _BY_NAME:
-        return [_BY_NAME[pinned]]
+    if pinned:
+        return [_BY_NAME[pinned]] if pinned in _BY_NAME else []
     order = os.environ.get("OCTO_LLM_ORDER", "").strip()
     if not order:
         return list(PROVIDERS)
-    wanted = [n.strip().lower() for n in order.split(",") if n.strip()]
+    wanted = list(dict.fromkeys(n.strip().lower() for n in order.split(",") if n.strip()))
     picked = [_BY_NAME[n] for n in wanted if n in _BY_NAME]
     picked += [p for p in PROVIDERS if p["name"] not in wanted]
     return picked
