@@ -224,7 +224,7 @@ local `.env` file and are sent only to their own provider as authentication.
 **Tuning:** change the try order with `OCTO_LLM_ORDER` in `.env`
 (e.g. `OCTO_LLM_ORDER=pollinations,groq`), pin one provider with
 `OCTO_LLM_PROVIDER=groq`, or change a model with
-`OCTO_GROQ_MODEL=llama-3.3-70b-versatile`.
+`OCTO_GROQ_MODEL=llama-3.3-70b-versatile`. Pinning tries only that provider; pinning a keyed one without its key leaves Octo offline, so set the key or remove the pin.
 
 ---
 
@@ -235,7 +235,7 @@ local `.env` file and are sent only to their own provider as authentication.
 | `python: command not found` (Windows) | Install Python from python.org and tick **"Add Python to PATH"** during setup. Or use `py octo.py`. |
 | `python3: command not found` (macOS/Linux) | Install Python 3.10+ with your package manager (`brew install python`, `sudo apt install python3`). |
 | Colours look wrong / boxes instead of art (Windows) | Use **Windows Terminal** (Microsoft Store, free). The old console does not do ANSI colours well. |
-| `Full AI mode` never appears | With no keys, only Pollinations is ready — it still counts as full AI. If the banner says offline, `.env` is not being read: make sure it sits in the project folder next to `llm.py` — it is loaded relative to the code, not your current folder — then restart Octo. |
+| `Full AI mode` never appears | With no keys, only Pollinations is ready — it still counts as full AI. If the banner says offline, `.env` is not being read: make sure it sits in the project folder next to `llm.py` — it is loaded relative to the code, not your current folder — then restart Octo. | If `OCTO_LLM_PROVIDER` pins a keyed provider whose key is missing, Octo stays offline instead; add that key or remove the pin.
 | A provider answers fail / empty | The key may be wrong, expired, or out of quota — `/llm` shows which keys are set. Octo tries the next provider, then falls back to the offline brain automatically. |
 | Pollinations is slow / says "try again" | Its free anonymous lane allows about 1 request per 45 seconds. Wait a minute, or add a Groq key (fastest free tier). |
 | Octo forgot everything | The `memory.json` in the project folder (next to `memory.py`) was deleted, moved, or replaced — Octo always uses that file, whatever folder you run it from. Restore it from a checkpoint or backup if you have one. |
