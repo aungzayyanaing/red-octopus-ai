@@ -290,9 +290,8 @@ def main():
             if not user_text:
                 continue
 
-            memory.add_turn("user", user_text)
-
             if user_text.startswith("/"):
+                memory.add_turn("user", user_text)
                 reply, should_exit = commands.dispatch(user_text, ctx)
                 if reply == "__CLEAR__":
                     clear_screen()
@@ -310,6 +309,7 @@ def main():
             if reply is None:
                 reply = brain.respond(user_text, memory)
             type_out(color("Octo > ", RED) + render_markdown(reply))
+            memory.add_turn("user", user_text)
             memory.add_turn("octo", reply)
 
         except KeyboardInterrupt:
