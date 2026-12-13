@@ -289,6 +289,10 @@ red-octopus-ai/
 ├── .env.example       template for your free API keys (optional)
 ├── requirements.txt   empty on purpose — standard library only
 ├── make_screenshots.py   renders docs/screenshots/*.png from real output
+├── README.md          project guide (this file)
+├── DAILY_LOG.md       daily check-in log
+├── LICENSE            MIT license
+├── .gitignore         keeps .env, memory files and checkpoints out of git
 ├── assets/
 │   └── octopus-mascot.png   the red octopus mascot
 └── docs/
