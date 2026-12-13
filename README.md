@@ -134,26 +134,26 @@ function octo { python C:\path\to\red-octopus-ai\octo.py $args }
 | `/date` | Today's date | `/date` | `Today is Friday, November 20, 2026.` |
 | `/calc <expr>` | Calculate | `/calc 12*8+5` | `12*8+5 = 101` |
 | `/note <text>` | Save a note | `/note meeting at 9 AM` | `Note #1 saved.` |
-| `/notes` | List notes | `/notes` | Your saved notes |
-| `/remember <key> = <value>` | Remember a fact | `/remember favorite color = red` | `Remembered: "favorite color = red".` |
-| `/recall [word]` | Search remembered facts | `/recall color` | `favorite color = red` |
-| `/forget <word>` | Delete remembered things | `/forget color` | `Deleted 1 item(s).` |
-| `/teach <q> \| <a>` | Teach an answer | `/teach what is the capital of Myanmar? \| Naypyidaw` | `Taught. When asked "what is the capital of myanmar?" I will answer "Naypyidaw".` |
+| `/notes` | List notes | `/notes` | `Your notes:` then a numbered list |
+| `/remember <key> = <value>` | Remember a fact | `/remember favorite color = red` | `Remembered: favorite color is red.` |
+| `/recall [word]` | Search remembered facts | `/recall color` | `Found:` then `favorite color = red` |
+| `/forget <word>` | Delete remembered things | `/forget color` | `Deleted 1 item(s) about "color".` |
+| `/teach <q> \| <a>` | Teach an answer | `/teach what is the capital of Myanmar? \| Naypyidaw` | `Learned! When you ask "what is the capital of Myanmar?" I will answer "Naypyidaw".` |
 | `/memory` | Show what Octo remembers | `/memory` | Name, facts, notes, todos, lessons |
 | `/brain` | Show brain chips and memory count | `/brain` | Memories: 954,526 / 1,000,000 |
 | `/llm [provider]` | Show free AI providers / test one | `/llm groq` | `groq works (1.2 s). Reply: OK` |
 | `/name <name>` | Tell Octo your name | `/name Aung` | `Nice to meet you, Aung! I will remember your name.` |
 | `/todo <text>` | Add a todo | `/todo buy a book` | `Todo #1 added.` |
-| `/todos` | List todos | `/todos` | `[ ] buy a book` |
+| `/todos` | List todos | `/todos` | `Your todos:` then `1. [ ] buy a book` |
 | `/done <n>` | Mark a todo done | `/done 1` | `Done: "buy a book".` |
 | `/improve` | Find unanswered questions, save lessons | `/improve` | Unanswered questions + saved lessons |
-| `/lessons` | List saved lessons | `/lessons` | `Teach me: ...` |
+| `/lessons` | List saved lessons | `/lessons` | `Lessons:` then a numbered list |
 | `/checkpoint <name>` | Save a memory snapshot | `/checkpoint before-trip` | `Checkpoint "before-trip" saved.` |
-| `/checkpoints` | List checkpoints | `/checkpoints` | `before-trip` |
-| `/rewind <name>` | Restore a checkpoint | `/rewind before-trip` | Memory restored |
+| `/checkpoints` | List checkpoints | `/checkpoints` | `Checkpoints:` then `- before-trip` |
+| `/rewind <name>` | Restore a checkpoint | `/rewind before-trip` | `Rewound to checkpoint "before-trip".` |
 | `/joke` | Tell a joke | `/joke` | An octopus joke |
 | `/clear` | Clear the screen | `/clear` | Empty screen |
-| `/exit` | Quit | `/exit` | Goodbye |
+| `/exit` | Quit | `/exit` | `Goodbye! I will be right here when you come back.` |
 
 You can also just chat: `hello`, `how are you`, `what time is it?`
 
@@ -235,11 +235,11 @@ local `.env` file and are sent only to their own provider as authentication.
 | `python: command not found` (Windows) | Install Python from python.org and tick **"Add Python to PATH"** during setup. Or use `py octo.py`. |
 | `python3: command not found` (macOS/Linux) | Install Python 3.10+ with your package manager (`brew install python`, `sudo apt install python3`). |
 | Colours look wrong / boxes instead of art (Windows) | Use **Windows Terminal** (Microsoft Store, free). The old console does not do ANSI colours well. |
-| `Full AI mode` never appears | With no keys, only Pollinations is ready — it still counts as full AI. If the banner says offline, `.env` is not being read: run from the project folder. |
+| `Full AI mode` never appears | With no keys, only Pollinations is ready — it still counts as full AI. If the banner says offline, `.env` is not being read: make sure it sits in the project folder next to `llm.py` — it is loaded relative to the code, not your current folder — then restart Octo. |
 | A provider answers fail / empty | The key may be wrong, expired, or out of quota — `/llm` shows which keys are set. Octo tries the next provider, then falls back to the offline brain automatically. |
 | Pollinations is slow / says "try again" | Its free anonymous lane allows about 1 request per 45 seconds. Wait a minute, or add a Groq key (fastest free tier). |
-| Octo forgot everything | `memory.json` was deleted or you ran it from another folder. Always run from the project folder so it finds the same `memory.json`. |
-| `ModuleNotFoundError` | You are running a file from the wrong folder. `cd` into the project folder first. |
+| Octo forgot everything | The `memory.json` in the project folder (next to `memory.py`) was deleted, moved, or replaced — Octo always uses that file, whatever folder you run it from. Restore it from a checkpoint or backup if you have one. |
+| `ModuleNotFoundError` | A project file is missing — keep `octo.py` together with `brain.py`, `memory.py`, `commands.py`, `llm.py`, and `bank.py` in the project folder, and run that `octo.py` (from any folder). |
 
 ---
 
@@ -264,8 +264,8 @@ immediately. The offline brain keeps its built-in character.
 Yes — PowerShell + Python 3.10+. Use Windows Terminal for the best colours.
 
 **Can I run it from anywhere?**
-Run it from the project folder (or use the shell alias above) so Octo
-finds the same `memory.json` every time.
+Yes — run `octo.py` by its path (or use the shell alias above) from any folder. `memory.json` and `.env` are resolved relative to the code
+files in the project folder, not your current folder, so Octo finds the same files every time.
 
 ---
 
