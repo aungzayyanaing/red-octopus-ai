@@ -93,7 +93,7 @@ def dispatch(text, ctx):
             return "Write what to remember. Example: /remember favorite color = red", False
         sep = "=" if "=" in arg else (":" if ":" in arg else None)
         if sep is None:
-            key = "fact-%d" % (len(mem.data["facts"]) + 1)
+            key = next(k for k in ("fact-%d" % n for n in range(1, len(mem.data["facts"]) + 2)) if k not in mem.data["facts"])
             mem.remember_fact(key, arg)
             return "Remembered: \"%s\"." % arg, False
         key, value = arg.split(sep, 1)
