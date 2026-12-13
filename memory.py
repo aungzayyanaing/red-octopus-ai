@@ -41,18 +41,18 @@ class Memory:
                 data = json.load(f)
             merged = json.loads(json.dumps(DEFAULT_DATA))
             merged.update(data)
-            merged["user"] = {**DEFAULT_DATA["user"], **data.get("user", {})}
+            merged["user"] = {**DEFAULT_DATA["user"], **(data.get("user") if isinstance(data.get("user"), dict) else {})}
             # Octo is English only — migrate any old Burmese setting.
             if merged["user"].get("lang") != "en":
                 merged["user"]["lang"] = "en"
-            merged["facts"] = data.get("facts", {})
-            merged["learned"] = data.get("learned", {})
-            merged["notes"] = data.get("notes", [])
-            merged["todos"] = data.get("todos", [])
-            merged["lessons"] = data.get("lessons", [])
-            merged["history"] = data.get("history", [])
+            merged["facts"] = data["facts"] if isinstance(data.get("facts"), dict) else {}
+            merged["learned"] = data["learned"] if isinstance(data.get("learned"), dict) else {}
+            merged["notes"] = data["notes"] if isinstance(data.get("notes"), list) else []
+            merged["todos"] = data["todos"] if isinstance(data.get("todos"), list) else []
+            merged["lessons"] = data["lessons"] if isinstance(data.get("lessons"), list) else []
+            merged["history"] = data["history"] if isinstance(data.get("history"), list) else []
             return merged
-        except (FileNotFoundError, json.JSONDecodeError, AttributeError):
+        except (FileNotFoundError, ValueError, TypeError, AttributeError):
             return json.loads(json.dumps(DEFAULT_DATA))
 
     def save(self):
