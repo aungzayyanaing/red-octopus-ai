@@ -187,7 +187,7 @@ def dispatch(text, ctx):
             return "Unknown provider. Available: groq, openrouter, mistral, nvidia, pollinations.", False
         start = time.time()
         reply, used = llm.ask_provider(
-            "Say OK in one short sentence.", mem)
+            "Say OK in one short sentence.", mem, name)
         took = time.time() - start
         if reply:
             return "%s works (%.1f s). Reply: %s" % (used, took, reply), False
