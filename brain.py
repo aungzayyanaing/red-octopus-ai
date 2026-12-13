@@ -91,6 +91,43 @@ _ALLOWED_NODES = (
 )
 
 
+def _eval_calc(node):
+    """Evaluate a whitelisted arithmetic AST, bounding integer size.
+
+    Exponentiation is checked before it runs: a tiny expression such as
+    9**9**9 would otherwise try to build an integer with hundreds of
+    millions of digits and hang the terminal.
+    """
+    if isinstance(node, ast.Constant):
+        return node.value
+    if isinstance(node, ast.UnaryOp):
+        value = _eval_calc(node.operand)
+        return -value if isinstance(node.op, ast.USub) else +value
+    left = _eval_calc(node.left)
+    right = _eval_calc(node.right)
+    if isinstance(node.op, ast.Pow):
+        if (isinstance(left, int) and isinstance(right, int)
+                and right > 0 and abs(left) > 1
+                and right * abs(left).bit_length() > 10000):
+            raise ValueError("result too large")
+        result = left ** right
+    elif isinstance(node.op, ast.Add):
+        result = left + right
+    elif isinstance(node.op, ast.Sub):
+        result = left - right
+    elif isinstance(node.op, ast.Mult):
+        result = left * right
+    elif isinstance(node.op, ast.Div):
+        result = left / right
+    elif isinstance(node.op, ast.FloorDiv):
+        result = left // right
+    else:  # ast.Mod, the only other whitelisted operator
+        result = left % right
+    if isinstance(result, int) and result.bit_length() > 16384:
+        raise ValueError("result too large")
+    return result
+
+
 def safe_calc(expr):
     """Evaluate a simple arithmetic expression safely. Raises ValueError."""
     expr = expr.strip()
@@ -104,7 +141,7 @@ def safe_calc(expr):
             raise ValueError("unsupported")
         if isinstance(node, ast.Constant) and not isinstance(node.value, (int, float)):
             raise ValueError("unsupported")
-    result = eval(compile(tree, "<calc>", "eval"), {"__builtins__": {}}, {})
+    result = _eval_calc(tree.body)
     if isinstance(result, float) and result.is_integer():
         result = int(result)
     return result
