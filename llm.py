@@ -142,10 +142,15 @@ def _model_for(provider):
 def ordered_providers():
     """Providers in the order they will be tried.
 
+    OCTO_LLM_PROVIDER pins a single provider: only it is tried, so
+    it is also the only one reported as ready. Otherwise
     OCTO_LLM_ORDER in .env reorders them (comma-separated names).
     Unknown names are ignored; providers not listed go last.
     """
     _load_dotenv()
+    pinned = os.environ.get("OCTO_LLM_PROVIDER", "").strip().lower()
+    if pinned in _BY_NAME:
+        return [_BY_NAME[pinned]]
     order = os.environ.get("OCTO_LLM_ORDER", "").strip()
     if not order:
         return list(PROVIDERS)
@@ -176,7 +181,8 @@ def provider_status():
 
 def has_llm():
     """True if at least one free provider can be tried (Pollinations
-    always counts, so this is True unless the order is emptied)."""
+    always counts, so this is False only when a keyed provider
+    is pinned with OCTO_LLM_PROVIDER but its key is not set)."""
     return len(available_providers()) > 0
 
 
@@ -266,12 +272,6 @@ def ask_llm(prompt, memory, provider=None):
             return None, None
         reply = _try_provider(p, prompt, memory)
         return (reply, p["name"]) if reply else (None, None)
-
-    _load_dotenv()
-    pinned = os.environ.get("OCTO_LLM_PROVIDER", "").strip().lower()
-    if pinned and pinned in _BY_NAME:
-        reply = _try_provider(_BY_NAME[pinned], prompt, memory)
-        return (reply, pinned) if reply else (None, None)
 
     for p in ordered_providers():
         reply = _try_provider(p, prompt, memory)
