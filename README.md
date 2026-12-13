@@ -7,7 +7,7 @@ Talk to it in PowerShell or Terminal, teach it things, and it remembers —
 even after you close it. English only.
 
 > Honest note: Octo is **not** ChatGPT and not a trained model. Its built-in
-> brain works fully offline. For open questions it can use **5 free AI APIs**
+> brain is the offline fallback. For non-command chat it first tries **5 free AI APIs**
 > (Groq, OpenRouter, Mistral, NVIDIA, Pollinations — **no Gemini**). Four
 > need your own free key; Pollinations needs no key at all and works out
 > of the box. No key is ever bundled with the project.
@@ -47,7 +47,7 @@ Real output from the app — no mockups.
 | Ask to calculate | `what is 123 + 456?` in plain chat — any numbers, answered instantly |
 | Notes | `/note`, `/notes` — quick notes that persist |
 | One-shot mode | `python octo.py "question"` — one answer, then exit (for scripts) |
-| Full AI mode | 5 free APIs (Groq, OpenRouter, Mistral, NVIDIA, Pollinations) — open questions go to the first provider that answers, with your memory as context |
+| Full AI mode | 5 free APIs (Groq, OpenRouter, Mistral, NVIDIA, Pollinations) — non-command chat goes to the first provider that answers; the offline brain is the fallback, with your memory as context |
 | `/llm` | Show provider status, test one with `/llm groq` |
 | Personality | Edit `SOUL.md` to change how Octo talks |
 
@@ -186,7 +186,7 @@ Octo also carries a knowledge bank of **954,526** entries in 7 kinds —
 math tables, general knowledge, science, daily life, Myanmar, business
 and health — stored in `memory_bank.jsonl` + `memory_bank_bulk.tsv.gz`
 and loaded in about 5 seconds. Ask it anything in the bank and it
-answers instantly, offline. See [BANK_README.md](BANK_README.md) for
+answers instantly when the offline brain is used; by default a provider is tried first. See [BANK_README.md](BANK_README.md) for
 the honest breakdown (math tables are most of it, by design).
 
 Octo never talks about what runs behind it. Ask about its API, model
@@ -196,14 +196,14 @@ or maker and it will change the subject.
 
 ## Full AI mode — 5 free APIs, no Gemini
 
-The offline brain answers small talk, time, calculations and everything
-you taught it. For open questions ("explain quantum physics", "write a
+By default, external providers are tried first for every non-command chat message — including small talk, time, calculations and everything
+you taught it — and the offline brain answers only if no provider does. For open questions ("explain quantum physics", "write a
 poem"), Octo tries 5 free AI providers in order until one answers —
 like a full AI. **Pollinations needs no key**, so full-AI mode works
 immediately with zero setup. Add your own free keys to unlock the
 faster providers:
 
-| Provider | Key (your own, free) | Model | Free tier |
+| Provider | Key (your own) | Model | Free tier (as recorded in `llm.py`; provider terms can change) |
 |---|---|---|---|
 | Groq | `GROQ_API_KEY` — https://console.groq.com/keys | `openai/gpt-oss-120b` | No card: 30 req/min, 1,000 req/day |
 | OpenRouter | `OPENROUTER_API_KEY` — https://openrouter.ai/keys | `meta-llama/llama-3.3-70b-instruct:free` | Free `:free` models: 20 req/min, 50 req/day |
@@ -215,11 +215,11 @@ faster providers:
 2. Restart Octo. The banner lists the providers that are ready.
 3. Check status any time with `/llm`, test one with `/llm groq`.
 
-Octo sends your question to the provider together with your name,
-your remembered facts and recent conversation — so its answers know
+Each provider Octo tries receives your question, the contents of `SOUL.md`, the current date/time, your name,
+your remembered facts and the last 10 conversation turns — so its answers know
 you. If every provider fails (no network, rate limit, bad key), Octo
-falls back to the offline brain and keeps working. Keys stay in your
-local `.env` file only.
+falls back to the offline brain and keeps working. Keys are read from your environment or your
+local `.env` file and are sent only to their own provider as authentication.
 
 **Tuning:** change the try order with `OCTO_LLM_ORDER` in `.env`
 (e.g. `OCTO_LLM_ORDER=pollinations,groq`), pin one provider with
