@@ -177,8 +177,8 @@ history, finds the questions Octo could not answer, and saves them as
 lessons — then teach those with `/teach`. **Rewind:** `/checkpoint <name>`
 before an experiment, `/rewind <name>` to go back.
 
-Your memory is never uploaded anywhere. `.gitignore` keeps `memory.json`,
-`MEMORY.md`, `.env` and `checkpoints/` out of git.
+Your memory files stay on your computer and are not uploaded as files. `.gitignore` keeps `memory.json`,
+`MEMORY.md`, `.env` and `checkpoints/` out of git. But when Octo asks an external AI provider, the request includes your name, remembered facts and recent conversation (see the FAQ below).
 
 ## Memory bank — 954,526 offline memories
 
@@ -252,9 +252,9 @@ answer like a full AI. It is not a trained model and it does not claim
 to be ChatGPT.
 
 **Does Octo send my data anywhere?**
-No — unless a free provider answers, in which case only your question
-and your remembered facts go to that provider, exactly like using its
-website. With no network call, nothing leaves your computer.
+Yes, by default. Because Pollinations needs no key, Octo tries external providers for each non-command chat message and one-shot question before falling back to the offline brain (Pollinations is the default last fallback). Each provider it tries receives your question, your name,
+your remembered facts, the last 10 conversation turns and the contents of `SOUL.md`. Slash commands are handled locally, though they can appear in the recent history sent with a later question. If every provider fails, for example with no
+network, the offline brain answers instead.
 
 **Can I change Octo's personality?**
 Yes — edit `SOUL.md`. In full-AI mode the new personality is used
