@@ -215,7 +215,7 @@ faster providers:
 2. Restart Octo. The banner lists the providers that are ready.
 3. Check status any time with `/llm`, test one with `/llm groq`.
 
-Each provider Octo tries receives your question, the contents of `SOUL.md`, the current date/time, your name,
+Each provider Octo tries receives your question, the contents of `SOUL.md`, your name,
 your remembered facts and the last 10 conversation turns — so its answers know
 you. If every provider fails (no network, rate limit, bad key), Octo
 falls back to the offline brain and keeps working. Keys are read from your environment or your
@@ -253,7 +253,7 @@ to be ChatGPT.
 
 **Does Octo send my data anywhere?**
 Yes, by default. Because Pollinations needs no key, Octo tries external providers for each non-command chat message and one-shot question before falling back to the offline brain (Pollinations is the default last fallback). Each provider it tries receives your question, your name,
-your remembered facts, the last 10 conversation turns and the contents of `SOUL.md`. Slash commands are handled locally, though they can appear in the recent history sent with a later question. If every provider fails, for example with no
+your remembered facts, the last 10 conversation turns and the contents of `SOUL.md`. Slash commands are handled locally, except `/llm <provider>`, which sends that provider the same context listed above with a short test prompt. The other slash commands are handled locally, though they can appear in the recent history sent with a later question. If every provider fails, for example with no
 network, the offline brain answers instead.
 
 **Can I change Octo's personality?**
