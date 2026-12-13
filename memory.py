@@ -35,23 +35,34 @@ class Memory:
         self.path = path
         self.data = self.load()
 
+    @staticmethod
+    def _normalize(data):
+        if not isinstance(data, dict):
+            raise TypeError("memory data must be a JSON object")
+        merged = json.loads(json.dumps(DEFAULT_DATA))
+        merged.update(data)
+        merged["user"] = {**DEFAULT_DATA["user"], **(data.get("user") if isinstance(data.get("user"), dict) else {})}
+        # Octo is English only — migrate any old Burmese setting.
+        if merged["user"].get("lang") != "en":
+            merged["user"]["lang"] = "en"
+        merged["facts"] = data["facts"] if isinstance(data.get("facts"), dict) else {}
+        merged["learned"] = data["learned"] if isinstance(data.get("learned"), dict) else {}
+        merged["notes"] = data["notes"] if isinstance(data.get("notes"), list) else []
+        merged["todos"] = (
+            [t for t in data["todos"] if isinstance(t, dict) and "text" in t]
+            if isinstance(data.get("todos"), list) else []
+        )
+        merged["lessons"] = data["lessons"] if isinstance(data.get("lessons"), list) else []
+        merged["history"] = (
+            [t for t in data["history"] if isinstance(t, dict)][-MAX_HISTORY:]
+            if isinstance(data.get("history"), list) else []
+        )
+        return merged
+
     def load(self):
         try:
             with open(self.path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            merged = json.loads(json.dumps(DEFAULT_DATA))
-            merged.update(data)
-            merged["user"] = {**DEFAULT_DATA["user"], **(data.get("user") if isinstance(data.get("user"), dict) else {})}
-            # Octo is English only — migrate any old Burmese setting.
-            if merged["user"].get("lang") != "en":
-                merged["user"]["lang"] = "en"
-            merged["facts"] = data["facts"] if isinstance(data.get("facts"), dict) else {}
-            merged["learned"] = data["learned"] if isinstance(data.get("learned"), dict) else {}
-            merged["notes"] = data["notes"] if isinstance(data.get("notes"), list) else []
-            merged["todos"] = data["todos"] if isinstance(data.get("todos"), list) else []
-            merged["lessons"] = data["lessons"] if isinstance(data.get("lessons"), list) else []
-            merged["history"] = data["history"] if isinstance(data.get("history"), list) else []
-            return merged
+                return self._normalize(json.load(f))
         except (FileNotFoundError, ValueError, TypeError, AttributeError):
             return json.loads(json.dumps(DEFAULT_DATA))
 
@@ -263,8 +274,12 @@ class Memory:
         path = os.path.join(self.checkpoint_dir(), safe + ".json")
         if not os.path.exists(path):
             return False
-        with open(path, "r", encoding="utf-8") as f:
-            self.data = json.load(f)
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                restored = self._normalize(json.load(f))
+        except (OSError, ValueError, TypeError, AttributeError):
+            return False
+        self.data = restored
         self.save()
         return True
 
