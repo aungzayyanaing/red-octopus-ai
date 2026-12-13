@@ -20,19 +20,19 @@ HELP_EN = """How to use Octo — Commands
   /note <text>        Save a note (e.g. /note meeting at 9 AM)
   /notes             List your saved notes
   /remember <key> = <value>   Remember a fact (e.g. /remember favorite color = red)
-  /recall [word]     Search remembered facts
+  /recall [word]     Search remembered facts and taught answers
   /forget <word>     Delete remembered facts, answers or notes
   /teach <question> | <answer>   Teach an answer (e.g. /teach what is the capital of Myanmar? | Naypyidaw)
   /memory            Show what Octo remembers about you
   /brain             Show brain chips and memory count
   /llm [provider]    Show free AI providers / test one (e.g. /llm groq)
-  /name <name>       Tell Octo your name (e.g. /name Aung)
+  /name [name]       Tell Octo your name, or show it (e.g. /name Aung)
   /todo <text>       Add a todo (e.g. /todo buy a book)
   /todos             List your todos
   /done <number>     Mark a todo done (e.g. /done 1)
   /improve           Find questions Octo could not answer and save them as lessons
   /lessons           List saved lessons
-  /checkpoint <name> Save the current memory as a checkpoint
+  /checkpoint [name] Save the current memory as a checkpoint (default: session)
   /checkpoints       List checkpoints
   /rewind <name>     Restore a checkpoint
   /joke              Tell a joke
