@@ -197,7 +197,7 @@ or maker and it will change the subject.
 ## Full AI mode — 5 free APIs, no Gemini
 
 By default, external providers are tried first for every non-command chat message — including small talk, time, calculations and everything
-you taught it. For open questions ("explain quantum physics", "write a
+you taught it — and the offline brain answers only if no provider does. For open questions ("explain quantum physics", "write a
 poem"), Octo tries 5 free AI providers in order until one answers —
 like a full AI. **Pollinations needs no key**, so full-AI mode works
 immediately with zero setup. Add your own free keys to unlock the
@@ -215,11 +215,11 @@ faster providers:
 2. Restart Octo. The banner lists the providers that are ready.
 3. Check status any time with `/llm`, test one with `/llm groq`.
 
-Octo sends your question to the provider together with your name,
-your remembered facts and recent conversation — so its answers know
+Each provider Octo tries receives your question, the contents of `SOUL.md`, the current date/time, your name,
+your remembered facts and the last 10 conversation turns — so its answers know
 you. If every provider fails (no network, rate limit, bad key), Octo
-falls back to the offline brain and keeps working. Keys stay in your
-local `.env` file only.
+falls back to the offline brain and keeps working. Keys are read from your environment or your
+local `.env` file and are sent only to their own provider as authentication.
 
 **Tuning:** change the try order with `OCTO_LLM_ORDER` in `.env`
 (e.g. `OCTO_LLM_ORDER=pollinations,groq`), pin one provider with
