@@ -67,8 +67,10 @@ class Memory:
             return json.loads(json.dumps(DEFAULT_DATA))
 
     def save(self):
-        with open(self.path, "w", encoding="utf-8") as f:
+        tmp_path = self.path + ".tmp"
+        with open(tmp_path, "w", encoding="utf-8") as f:
             json.dump(self.data, f, ensure_ascii=False, indent=2)
+        os.replace(tmp_path, self.path)
         self.write_memory_md()
 
     def write_memory_md(self):
