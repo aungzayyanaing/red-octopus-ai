@@ -7,10 +7,10 @@ macOS/Linux terminals with Python 3.10+.
     python octo.py                    start the chat
     python octo.py "your question"    one-shot answer and exit
 
-The octopus answers with its offline brain by default. If you put your
-OWN free API key in .env (Groq, OpenRouter, Mistral or NVIDIA — or use
-Pollinations, which needs no key at all), open questions are answered
-by a real AI instead — like a full AI. No key is ever bundled.
+By default, non-command chat goes to a free AI provider:
+Pollinations needs no key at all, and your OWN free API key in
+.env (Groq, OpenRouter, Mistral or NVIDIA) is tried first. The
+offline brain is only the fallback. No key is ever bundled.
 
 Memory lives on your own computer (memory.json + MEMORY.md) and
 survives restarts. See README.md for the full guide.
