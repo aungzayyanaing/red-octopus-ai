@@ -220,8 +220,8 @@ def dispatch(text, ctx):
     if cmd == "/improve":
         from collections import Counter
         history = mem.data["history"]
-        fb_mm = brain.fallback("mm")
-        fb_en = brain.fallback("en")
+        fb_mm = brain.fallback()
+        fb_en = brain.fallback()
         unanswered = []
         seen = set()
         for i in range(len(history) - 1):
