@@ -210,7 +210,7 @@ def dispatch(text, ctx):
         return "\n".join(lines), False
 
     if cmd == "/done":
-        if not arg.isdigit():
+        if not arg.isdecimal() or len(arg) > 4000:  # int() rejects some isdigit() chars and very long digit strings
             return "Write the number. Example: /done 1", False
         done = mem.complete_todo(int(arg))
         if done:
