@@ -42,7 +42,7 @@ Real output from the app — no mockups.
 | Teach | `/teach question \| answer` — Octo answers it forever after |
 | Improve | `/improve` finds questions Octo could not answer and saves them as lessons |
 | Todos | `/todo`, `/todos`, `/done` — a persistent todo list |
-| Checkpoints | `/checkpoint <name>` saves a memory snapshot; `/rewind <name>` restores it |
+| Checkpoints | `/checkpoint [name]` saves a memory snapshot; `/rewind <name>` restores it |
 | Calculate | `/calc 12*8+5` — safe arithmetic, no `eval` tricks |
 | Ask to calculate | `what is 123 + 456?` in plain chat — any numbers, answered instantly |
 | Notes | `/note`, `/notes` — quick notes that persist |
@@ -142,13 +142,13 @@ function octo { python C:\path\to\red-octopus-ai\octo.py $args }
 | `/memory` | Show what Octo remembers | `/memory` | Name, facts, notes, todos, lessons |
 | `/brain` | Show brain chips and memory count | `/brain` | Memories: 954,526 / 1,000,000 |
 | `/llm [provider]` | Show free AI providers / test one | `/llm groq` | `groq works (1.2 s). Reply: OK` |
-| `/name <name>` | Tell Octo your name | `/name Aung` | `Nice to meet you, Aung! I will remember your name.` |
+| `/name [name]` | Tell Octo your name, or show it | `/name Aung` | `Nice to meet you, Aung! I will remember your name.` |
 | `/todo <text>` | Add a todo | `/todo buy a book` | `Todo #1 added.` |
 | `/todos` | List todos | `/todos` | `Your todos:` then `1. [ ] buy a book` |
 | `/done <n>` | Mark a todo done | `/done 1` | `Done: "buy a book".` |
 | `/improve` | Find unanswered questions, save lessons | `/improve` | Unanswered questions + saved lessons |
 | `/lessons` | List saved lessons | `/lessons` | `Lessons:` then a numbered list |
-| `/checkpoint <name>` | Save a memory snapshot | `/checkpoint before-trip` | `Checkpoint "before-trip" saved.` |
+| `/checkpoint [name]` | Save a memory snapshot | `/checkpoint before-trip` | `Checkpoint "before-trip" saved.` |
 | `/checkpoints` | List checkpoints | `/checkpoints` | `Checkpoints:` then `- before-trip` |
 | `/rewind <name>` | Restore a checkpoint | `/rewind before-trip` | `Rewound to checkpoint "before-trip".` |
 | `/joke` | Tell a joke | `/joke` | An octopus joke |
@@ -174,7 +174,7 @@ Everything lives **on your computer**, in the project folder:
 later and Octo answers it. **Remember facts:** `/remember <key> = <value>`,
 find them with `/recall`. **Improve:** `/improve` scans your conversation
 history, finds the questions Octo could not answer, and saves them as
-lessons — then teach those with `/teach`. **Rewind:** `/checkpoint <name>`
+lessons — then teach those with `/teach`. **Rewind:** `/checkpoint [name]`
 before an experiment, `/rewind <name>` to go back.
 
 Your memory files stay on your computer and are not uploaded as files. `.gitignore` keeps `memory.json`,
