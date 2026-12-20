@@ -212,7 +212,7 @@ def respond(text, memory):
     # 3. time / date questions
     if _matches(lowered, ["what time", "time is it"]):
         return tell_time()
-    if _matches(lowered, ["what date", "what day is it", "today"]):
+    if _matches(lowered, ["what date", "what day is it", "today"]) and not _matches(lowered, ["weather"]):  # "weather today" is not a date question
         return tell_date()
 
     # 3b. background / internals questions — NEVER answered, deflect.
