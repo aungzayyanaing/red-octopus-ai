@@ -231,7 +231,10 @@ def respond(text, memory):
         try:
             return "%s." % safe_calc(expr)
         except Exception:
-            pass
+            # Pure arithmetic that fails must not reach the bank fuzzy match,
+          # which can answer a different sum (6 / 0 as 6 + 0).
+          if re.fullmatch(r"[0-9\s\.\+\-\*/\%\(\)]+", expr):
+              return "I cannot calculate that one."
 
     # 4. built-in patterns
     for keywords, reply in PATTERNS:
