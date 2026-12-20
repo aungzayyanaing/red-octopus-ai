@@ -338,4 +338,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+        sys.stdout.flush()
+    except BrokenPipeError:
+    # The stdout pipe closed early, so exit quietly instead
+        # of printing a traceback. Point stdout at devnull so
+        # the shutdown flush cannot raise the same error again.
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(devnull, sys.stdout.fileno())
+        sys.exit(1)
