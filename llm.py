@@ -107,7 +107,7 @@ def _load_dotenv():
                 value = value.strip().strip('"').strip("'")
                 if key and key not in os.environ:
                     os.environ[key] = value
-    except OSError:
+    except (OSError, UnicodeDecodeError):
         pass
 
 
@@ -117,7 +117,7 @@ def _load_soul():
     try:
         with open(path, "r", encoding="utf-8") as f:
             return f.read().strip()
-    except OSError:
+    except (OSError, UnicodeDecodeError):
         return ""
 
 
