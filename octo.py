@@ -58,10 +58,10 @@ def color(text, code):
 # **bold** markers used to show up on screen. Convert them to ANSI
 # (bold / cyan) or strip them, so an answer never shows raw **.
 # ----------------------------------------------------------------------
-_MD_BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
+_MD_BOLD_RE = re.compile(r"\*\*(?=\S)(.+?)(?<=\S)\*\*")
 _MD_CODE_RE = re.compile(r"`([^`]+)`")
 _MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
-_MD_ITALIC_RE = re.compile(r"(?<!\w)[*_]([^*_]+)[*_](?!\w)")
+_MD_ITALIC_RE = re.compile(r"(?<!\w)([*_])(?=\S)([^*_]+?)(?<=\S)\1(?!\w)")
 
 
 def render_markdown(text):
@@ -93,7 +93,7 @@ def render_markdown(text):
             lambda mm: "%s (%s)" % (mm.group(1), mm.group(2)), line)
         line = _MD_BOLD_RE.sub(
             lambda mm: color(mm.group(1), BOLD), line)
-        line = _MD_ITALIC_RE.sub(lambda mm: mm.group(1), line); line = line.replace("**", "").replace("__", "")
+        line = _MD_ITALIC_RE.sub(lambda mm: mm.group(2), line)
         for i, code in enumerate(code_spans): line = line.replace("\x00%d\x00" % i, color(code, CYAN), 1)
         lines.append(line)
     return "\n".join(lines).strip("\n")
