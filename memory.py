@@ -52,12 +52,12 @@ class Memory:
             merged["user"]["lang"] = "en"
         merged["facts"] = data["facts"] if isinstance(data.get("facts"), dict) else {}
         merged["learned"] = {_question_key(q): a for q, a in data["learned"].items()} if isinstance(data.get("learned"), dict) else {}
-        merged["notes"] = data["notes"] if isinstance(data.get("notes"), list) else []
+        merged["notes"] = [n for n in data["notes"] if isinstance(n, str)] if isinstance(data.get("notes"), list) else []
         merged["todos"] = (
             [t for t in data["todos"] if isinstance(t, dict) and "text" in t]
             if isinstance(data.get("todos"), list) else []
         )
-        merged["lessons"] = data["lessons"] if isinstance(data.get("lessons"), list) else []
+        merged["lessons"] = [x for x in data["lessons"] if isinstance(x, str)] if isinstance(data.get("lessons"), list) else []
         merged["history"] = (
             [t for t in data["history"] if isinstance(t, dict) and isinstance(t.get("role"), str) and isinstance(t.get("text"), str)][-MAX_HISTORY:]
             if isinstance(data.get("history"), list) else []
