@@ -158,7 +158,10 @@ class Memory:
     # facts
     # ------------------------------------------------------------------
     def remember_fact(self, key, value):
-        self.data["facts"][key.strip()] = value.strip()
+        key = key.strip()
+        for old in [k for k in self.data["facts"] if k.lower() == key.lower()]:
+            del self.data["facts"][old]
+        self.data["facts"][key] = value.strip()
         self.save()
 
     def recall_fact(self, key):
