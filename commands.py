@@ -107,7 +107,7 @@ def dispatch(text, ctx):
         if arg:
             found = mem.search_facts(arg)
             learned = {q: a for q, a in mem.data["learned"].items()
-                       if arg.lower() in q.lower()}
+                       if arg.lower() in q.lower() or arg.lower() in str(a).lower()}
             if found or learned:
                 lines = ["Found:"]
                 for k, v in found.items():
