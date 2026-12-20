@@ -186,7 +186,7 @@ class Memory:
 
     def forget_learned(self, keyword):
         kw = keyword.lower()
-        removed = [q for q in self.data["learned"] if kw in q]
+        removed = [q for q, a in self.data["learned"].items() if kw in q.lower() or kw in str(a).lower()]
         for q in removed:
             del self.data["learned"][q]
         if removed:
