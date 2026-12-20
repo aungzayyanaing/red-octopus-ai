@@ -182,9 +182,12 @@ def respond(text, memory):
 
     # 0. "my name is X" — remember the name
     m = re.match(r"my name is\s+(.+)", text.strip(), re.IGNORECASE)
-    if m:
-        memory.set_name(m.group(1).strip())
-        return "Nice to meet you, %s! I will remember your name." % m.group(1).strip()
+    # Sentence-final punctuation is not part of the name, and
+    # punctuation alone must not overwrite a saved name.
+    name = m.group(1).strip().rstrip(".!?").strip() if m else ""
+    if name:
+        memory.set_name(name)
+        return "Nice to meet you, %s! I will remember your name." % name
 
     # 1. things the user taught it
     taught = memory.learned_answer(lowered)
