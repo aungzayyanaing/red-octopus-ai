@@ -271,6 +271,13 @@ def main():
         return
 
     memory = Memory()
+    # Piped input can contain bytes that are invalid in stdin's
+    # encoding; replace them instead of dying on UnicodeDecodeError
+    # from input() and losing the rest of the session.
+    try:
+        sys.stdin.reconfigure(errors="replace")
+    except (AttributeError, OSError, ValueError):
+        pass
     full_ai = llm.has_llm()
     ctx = SimpleNamespace(memory=memory, lang=memory.get_lang())
 
