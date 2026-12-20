@@ -193,7 +193,7 @@ def respond(text, memory):
 
     # 2. facts the user told it to remember
     for key, value in memory.data["facts"].items():
-        if key.lower() in lowered:
+        if key.strip() and re.search(r"(?<!\w)" + re.escape(key.lower().strip()) + r"(?!\w)", lowered):
             return "%s is %s." % (key, value)
 
     # 3. time / date questions
