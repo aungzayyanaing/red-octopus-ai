@@ -28,6 +28,11 @@ DEFAULT_DATA = {
 }
 
 
+def _question_key(question):
+    key = question.strip().lower()
+    return key.rstrip("?").strip() or key
+
+
 class Memory:
     """JSON-backed memory store."""
 
@@ -46,7 +51,7 @@ class Memory:
         if merged["user"].get("lang") != "en":
             merged["user"]["lang"] = "en"
         merged["facts"] = data["facts"] if isinstance(data.get("facts"), dict) else {}
-        merged["learned"] = data["learned"] if isinstance(data.get("learned"), dict) else {}
+        merged["learned"] = {_question_key(q): a for q, a in data["learned"].items()} if isinstance(data.get("learned"), dict) else {}
         merged["notes"] = data["notes"] if isinstance(data.get("notes"), list) else []
         merged["todos"] = (
             [t for t in data["todos"] if isinstance(t, dict) and "text" in t]
@@ -178,11 +183,11 @@ class Memory:
     # learned Q&A (from /teach)
     # ------------------------------------------------------------------
     def teach(self, question, answer):
-        self.data["learned"][question.strip().lower()] = answer.strip()
+        self.data["learned"][_question_key(question)] = answer.strip()
         self.save()
 
     def learned_answer(self, question):
-        return self.data["learned"].get(question.strip().lower())
+        return self.data["learned"].get(_question_key(question))
 
     def forget_learned(self, keyword):
         kw = keyword.lower()
