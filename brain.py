@@ -150,6 +150,8 @@ def safe_calc(expr):
         raise ValueError("result too large")
     if isinstance(result, float) and not math.isfinite(result):
         raise ValueError("result too large")
+    if isinstance(result, complex):
+      raise ValueError("no real result")
     if isinstance(result, float) and result.is_integer():
         result = int(result)
     return result
