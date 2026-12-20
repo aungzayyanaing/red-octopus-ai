@@ -277,7 +277,7 @@ class Memory:
         return sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json"))
 
     def restore_checkpoint(self, name):
-        safe = "".join(c for c in name if c.isalnum() or c in ("-", "_")).strip()
+        safe = "".join(c for c in name if c.isalnum() or c in ("-", "_")).strip() or "checkpoint"
         path = os.path.join(self.checkpoint_dir(), safe + ".json")
         if not os.path.exists(path):
             return False
