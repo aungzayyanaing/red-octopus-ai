@@ -87,14 +87,14 @@ def render_markdown(text):
             stripped = line
         if re.match(r"^\*\s+", stripped):
             line = "- " + stripped[2:]
+        code_spans = []; line = _MD_CODE_RE.sub(  # stash inline code first: it is literal (`2 ** 3`, `__init__`)
+            lambda mm: code_spans.append(mm.group(1)) or "\x00%d\x00" % (len(code_spans) - 1), line.replace("\x00", ""))  # append() returns None, so `or` yields the placeholder
         line = _MD_LINK_RE.sub(
             lambda mm: "%s (%s)" % (mm.group(1), mm.group(2)), line)
         line = _MD_BOLD_RE.sub(
             lambda mm: color(mm.group(1), BOLD), line)
-        line = _MD_CODE_RE.sub(
-            lambda mm: color(mm.group(1), CYAN), line)
-        line = _MD_ITALIC_RE.sub(lambda mm: mm.group(1), line)
-        line = line.replace("**", "").replace("__", "")
+        line = _MD_ITALIC_RE.sub(lambda mm: mm.group(1), line); line = line.replace("**", "").replace("__", "")
+        for i, code in enumerate(code_spans): line = line.replace("\x00%d\x00" % i, color(code, CYAN), 1)
         lines.append(line)
     return "\n".join(lines).strip("\n")
 
