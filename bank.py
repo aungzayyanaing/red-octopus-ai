@@ -40,6 +40,7 @@ import json
 import os
 import re
 import sys
+import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BANK_FILE = os.path.join(HERE, "memory_bank.jsonl")
@@ -150,6 +151,13 @@ def _iter_rows(path):
                 yield None
 
 
+def _iter_rows_safely(path):
+    try:
+        yield from _iter_rows(path)
+    except (OSError, EOFError, zlib.error):
+        yield None
+
+
 def load():
     """Stream the bank files once and build the lookup index."""
     global _INDEX, _KEYWORDS, _ANSWERS, _TOTAL, _PER_KIND, _MALFORMED
@@ -167,7 +175,7 @@ def load():
     for bank_file in BANK_FILES:
         if not os.path.exists(bank_file):
             continue
-        for row in _iter_rows(bank_file):
+        for row in _iter_rows_safely(bank_file):
             if row is None:
                 _MALFORMED += 1
                 continue
