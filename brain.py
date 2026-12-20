@@ -14,6 +14,7 @@ a change of subject — never an answer.
 
 import ast
 import datetime
+import math
 import random
 import re
 
@@ -141,7 +142,14 @@ def safe_calc(expr):
             raise ValueError("unsupported")
         if isinstance(node, ast.Constant) and not isinstance(node.value, (int, float)):
             raise ValueError("unsupported")
-    result = _eval_calc(tree.body)
+    try:
+        result = _eval_calc(tree.body)
+    except OverflowError:
+        # Float powers and huge-int/float mixes raise
+        # OverflowError, which /calc does not handle.
+        raise ValueError("result too large")
+    if isinstance(result, float) and not math.isfinite(result):
+        raise ValueError("result too large")
     if isinstance(result, float) and result.is_integer():
         result = int(result)
     return result
