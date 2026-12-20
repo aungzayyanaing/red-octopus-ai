@@ -237,6 +237,18 @@ def one_shot(question):
     The answer is printed on its own, so it works in scripts and pipes.
     """
     memory = Memory()
+    if question.strip().startswith("/"):
+        # Slash commands are local (README FAQ) - never send them to a
+        # provider just because they arrived as a one-shot argument.
+        ctx = SimpleNamespace(memory=memory, lang=memory.get_lang())
+        memory.add_turn("user", question.strip())
+        reply, _should_exit = commands.dispatch(question.strip(), ctx)
+        if reply == "__CLEAR__":
+            clear_screen()
+            return
+        memory.add_turn("octo", reply)
+        print(reply)
+        return
     reply = None
     if llm.has_llm():
         reply, _used = llm.ask_llm_tracked(question, memory)
