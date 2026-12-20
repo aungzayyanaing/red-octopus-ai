@@ -54,7 +54,7 @@ class Memory:
         )
         merged["lessons"] = data["lessons"] if isinstance(data.get("lessons"), list) else []
         merged["history"] = (
-            [t for t in data["history"] if isinstance(t, dict)][-MAX_HISTORY:]
+            [t for t in data["history"] if isinstance(t, dict) and isinstance(t.get("role"), str) and isinstance(t.get("text"), str)][-MAX_HISTORY:]
             if isinstance(data.get("history"), list) else []
         )
         return merged
