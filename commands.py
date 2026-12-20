@@ -228,7 +228,7 @@ def dispatch(text, ctx):
             if history[i]["role"] == "user" and history[i + 1]["role"] == "octo":
                 if history[i + 1]["text"] in (fb_mm, fb_en):
                     q = history[i]["text"]
-                    if q not in seen and not q.startswith("/"):
+                    if q not in seen and not q.startswith("/") and mem.learned_answer(q) is None:
                         seen.add(q)
                         unanswered.append(q)
         counts = Counter(t["text"] for t in history if t["role"] == "user")
