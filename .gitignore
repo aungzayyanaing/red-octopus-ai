@@ -1,5 +1,6 @@
 .env
 memory.json
+memory.json.tmp
 MEMORY.md
 checkpoints/
 __pycache__/
