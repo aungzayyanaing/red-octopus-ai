@@ -131,7 +131,7 @@ def run_scenario(stdin_text):
         if proc.returncode != 0: raise RuntimeError(f"octo.py exited with code {proc.returncode}: {proc.stderr.strip()}")
         return proc.stdout
 
-def main():
+def _main():
     os.makedirs(OUT_DIR, exist_ok=True)
   
     for name, stdin_text in SCENARIOS.items():
@@ -141,5 +141,31 @@ def main():
         print("wrote %s  (%dx%d, %d lines)" % (path, size[0], size[1], len(text.splitlines())))
 
 
+def _with_isolated_memory():
+    # The scripted sessions run /name, /teach and /todo, which save to
+    # the real memory files. Snapshot them and start from a clean slate
+    # so regenerating screenshots cannot overwrite the user's own name,
+    # lessons, todos or history (or leak them into the images).
+    saved = {}
+    for name in ("memory.json", "MEMORY.md"):
+        path = os.path.join(ROOT, name); saved[path] = None
+        if os.path.exists(path):
+            with open(path, "rb") as f: saved[path] = f.read()
+        if os.path.exists(path):
+            os.remove(path)
+    try:
+        _main()
+    finally:
+        for path, data in saved.items():
+            if data is None:
+                if os.path.exists(path):
+                    os.remove(path)
+            else:
+                with open(path, "wb") as f:
+                    f.write(data)
+
+
+
+
 if __name__ == "__main__":
-    main()
+    _with_isolated_memory()
