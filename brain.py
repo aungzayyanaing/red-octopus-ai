@@ -42,9 +42,9 @@ PATTERNS = [
      "You are welcome. Happy to help."),
     (["i love you", "love you"],
      "I like you too, with all eight arms."),
-    (["what time", "time is it"],
+    (["what time is it", "time is it", "current time", "what's the time"],
      None),  # handled by time function below
-    (["what date", "what day is it", "today"],
+    (["what date is it", "what day is it", "what day is today", "today's date", "current date"],
      None),  # handled by date function below
     (["weather"],
      "I cannot check the weather offline. Ask me something I can do right here instead."),
@@ -210,9 +210,9 @@ def respond(text, memory):
             return "%s is %s." % (key, value)
 
     # 3. time / date questions
-    if _matches(lowered, ["what time", "time is it"]):
+    if _matches(lowered, ["what time is it", "time is it", "current time", "what's the time"]):
         return tell_time()
-    if _matches(lowered, ["what date", "what day is it", "today"]) and not _matches(lowered, ["weather"]):  # "weather today" is not a date question
+    if _matches(lowered, ["what date is it", "what day is it", "what day is today", "today's date", "current date"]) and not _matches(lowered, ["weather"]):  # "weather today" is not a date question
         return tell_date()
 
     # 3b. background / internals questions — NEVER answered, deflect.
