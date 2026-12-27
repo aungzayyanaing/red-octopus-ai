@@ -128,11 +128,12 @@ def run_scenario(stdin_text):
         env=env,
         timeout=60,
     )
-    return proc.stdout
-
+        if proc.returncode != 0: raise RuntimeError(f"octo.py exited with code {proc.returncode}: {proc.stderr.strip()}")
+        return proc.stdout
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
+  
     for name, stdin_text in SCENARIOS.items():
         out_path = os.path.join(OUT_DIR, name)
         text = run_scenario(stdin_text)
