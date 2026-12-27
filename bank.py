@@ -224,7 +224,7 @@ def lookup(text):
         return None
     best_eid, best_score = max(
         scores.items(), key=lambda kv: (kv[1], -len(_ANSWERS[kv[0]])))
-    if (best_score >= 2 or best_score == len(set(tokens))) and not {"not", "no", "never", "isn", "aren", "wasn", "weren", "don", "doesn", "didn", "cannot"} & set(key.split()):
+    if (best_score >= 2 or best_score == len(set(tokens))) and not ({"not", "no", "never", "isn", "aren", "wasn", "weren", "don", "doesn", "didn", "cannot", "couldn", "wouldn", "shouldn", "hasn", "haven", "hadn", "mustn", "needn"} & set(key.split()) or any(a in {"can", "won", "ain", "shan"} and b == "t" for a, b in zip(key.split(), key.split()[1:]))):
         return _ANSWERS[best_eid]
     return None
 
