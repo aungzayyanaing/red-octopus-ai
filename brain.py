@@ -136,7 +136,7 @@ def safe_calc(expr):
         raise ValueError("empty")
     if not re.fullmatch(r"[0-9\s\.\+\-\*/\%\(\)]+", expr):
         raise ValueError("unsupported characters")
-    tree = ast.parse(re.sub(r"\b0+(?=\d)", "", expr), mode="eval")  # strip leading zeros: Python rejects 007
+    tree = ast.parse(re.sub(r"(?<![\d.])0+(?=\d)", "", expr), mode="eval")  # strip leading zeros: Python rejects 007
     for node in ast.walk(tree):
         if not isinstance(node, _ALLOWED_NODES):
             raise ValueError("unsupported")
