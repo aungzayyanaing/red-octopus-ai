@@ -267,7 +267,11 @@ def main():
             print('  python octo.py "question"     one-shot answer and exit')
             print('  python octo.py --help         show this help')
             return
-        one_shot(" ".join(sys.argv[1:]))
+        question = " ".join(sys.argv[1:])
+        if not question.strip():  # python octo.py "" — a blank prompt must not go to a provider or into memory
+            print('Usage: python octo.py "question"')
+            return
+        one_shot(question)
         return
 
     memory = Memory()
