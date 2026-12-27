@@ -50,6 +50,8 @@ class Memory:
         # Octo is English only — migrate any old Burmese setting.
         if merged["user"].get("lang") != "en":
             merged["user"]["lang"] = "en"
+        name = merged["user"].get("name")
+        merged["user"]["name"] = name.strip() if isinstance(name, str) and name.strip() else None
         merged["facts"] = data["facts"] if isinstance(data.get("facts"), dict) else {}
         merged["learned"] = {_question_key(q): a for q, a in data["learned"].items() if isinstance(a, str)} if isinstance(data.get("learned"), dict) else {}
         merged["notes"] = [n for n in data["notes"] if isinstance(n, str)] if isinstance(data.get("notes"), list) else []
