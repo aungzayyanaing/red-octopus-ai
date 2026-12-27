@@ -221,7 +221,7 @@ class Memory:
         self.save()
 
     def recent_history(self, n=10):
-        return self.data["history"][-n:]
+        return self.data["history"][-n:] if n > 0 else []
 
     # ------------------------------------------------------------------
     # todos (persistent todo memory)
