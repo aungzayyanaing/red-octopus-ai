@@ -103,7 +103,7 @@ def _load_dotenv():
                 if not line or line.startswith("#") or "=" not in line:
                     continue
                 key, value = line.split("=", 1)
-                key = key.strip()
+                key = key.strip().lstrip("\ufeff")  # drop a UTF-8 BOM (Windows editors) on the first key
                 value = value.strip().strip('"').strip("'")
                 if key and key not in os.environ:
                     os.environ[key] = value
