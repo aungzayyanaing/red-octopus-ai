@@ -43,7 +43,7 @@ BOLD = "\033[1m"
 BANNER_RED = "\033[1;38;5;196m"
 RESET = "\033[0m"
 
-PLAIN = os.environ.get("OCTO_PLAIN") == "1"  # used by make_screenshots.py
+PLAIN = os.environ.get("OCTO_PLAIN") == "1" or not sys.stdout.isatty()  # used by make_screenshots.py
 INTERACTIVE = sys.stdin.isatty() and not PLAIN
 
 
