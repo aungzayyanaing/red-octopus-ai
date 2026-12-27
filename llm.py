@@ -104,10 +104,10 @@ def _load_dotenv():
                     continue
                 key, value = line.split("=", 1)
                 key = key.strip().lstrip("\ufeff")  # drop a UTF-8 BOM (Windows editors) on the first key
-              key = key.removeprefix("export ").strip() # allow export KEY=value
-                value = value.strip().strip('"').strip("'")
-                if key and key not in os.environ:
-                    os.environ[key] = value
+                key = key.removeprefix("export ").strip() # allow export KEY=value
+                  value = value.strip().strip('"').strip("'")
+                  if key and key not in os.environ:
+                      os.environ[key] = value
     except (OSError, UnicodeDecodeError):
         pass
 
