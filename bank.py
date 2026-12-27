@@ -140,13 +140,13 @@ def _iter_rows(path):
                 if not q or not a:
                     yield None
                     continue
-                yield (kind, normalize(q), a)
+                yield (kind, normalize(q), a) if normalize(q) else None
             elif "fact" in obj:
                 fact = str(obj["fact"]).strip()
                 if not fact:
                     yield None
                     continue
-                yield (kind, normalize(fact), fact)
+                yield (kind, normalize(fact), fact) if normalize(fact) else None
             else:
                 yield None
 
