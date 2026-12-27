@@ -235,8 +235,8 @@ def dispatch(text, ctx):
         repeated = [q for q, c in counts.items()
                     if c >= 2 and mem.learned_answer(q) is None
                     and q not in seen and not q.startswith("/")]
-        for q in unanswered + repeated:
-            mem.add_lesson("Teach me: %s" % q)
+        added = sum(1 for q in unanswered + repeated if mem.add_lesson("Teach me: %s" % q))
+        
         lines = ["Self-improvement check:"]
         lines.append("  Conversation turns checked: %d" % len(history))
         if unanswered:
@@ -249,7 +249,7 @@ def dispatch(text, ctx):
             lines.append("  Repeated questions (%d):" % len(repeated))
             for q in repeated[:5]:
                 lines.append("    - %s" % q)
-        lines.append("  Saved as lessons. See them with /lessons. "
+        lines.append(("  Saved %d new lesson(s). See them with /lessons. " % added if added else "  No new lessons to save. ")
                          "Teach me with /teach <question> | <answer>.")
         return "\n".join(lines), False
 
