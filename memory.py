@@ -68,7 +68,7 @@ class Memory:
         try:
             with open(self.path, "r", encoding="utf-8") as f:
                 return self._normalize(json.load(f))
-        except (FileNotFoundError, ValueError, TypeError, AttributeError):
+        except (OSError, ValueError, TypeError, AttributeError):
             return json.loads(json.dumps(DEFAULT_DATA))
 
     def save(self):
