@@ -567,7 +567,7 @@ def existing_questions():
                     obj = json.loads(line)
                 except ValueError:
                     continue
-                if "q" in obj:
+                if isinstance(obj, dict) and isinstance(obj.get("q"), str):
                     seen.add(bank.normalize(str(obj["q"])))
     except FileNotFoundError:
         pass
@@ -640,7 +640,7 @@ def main():
                 obj = json.loads(line)
             except ValueError:
                 continue
-            if obj.get("kind") in core_per_kind:
+            if isinstance(obj, dict) and obj.get("kind") in core_per_kind:
                 core_per_kind[obj["kind"]] += 1
                 core_total += 1
     combined = {k: core_per_kind[k] + per_kind[k] for k in bank.KINDS}
