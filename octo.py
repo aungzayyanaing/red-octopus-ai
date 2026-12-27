@@ -93,6 +93,7 @@ def render_markdown(text):
             lambda mm: "%s (%s)" % (mm.group(1), mm.group(2)), line)
         line = _MD_BOLD_RE.sub(
             lambda mm: color(mm.group(1), BOLD), line)
+        line = line.replace("**", "")
         line = _MD_ITALIC_RE.sub(lambda mm: mm.group(2), line)
         for i, code in enumerate(code_spans): line = line.replace("\x00%d\x00" % i, color(code, CYAN), 1)
         lines.append(line)
