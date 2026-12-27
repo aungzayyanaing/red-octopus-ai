@@ -392,6 +392,15 @@ def _recount():
                     total += 1
                 else:
                     malformed += 1
+    # The bulk bank counts too: bank_progress.json tracks both files,
+    # so recounting only the .jsonl would clobber the real total.
+    if os.path.exists(bank.BULK_FILE):
+        for row in bank._iter_rows_safely(bank.BULK_FILE):
+            if row is None or row[0] not in per_kind:
+                malformed += 1
+                continue
+            per_kind[row[0]] += 1
+            total += 1
     return per_kind, total, malformed
 
 
