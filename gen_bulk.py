@@ -598,7 +598,7 @@ def main():
     skipped_dup = 0
     skipped_mm = 0
     written = 0
-    with gzip.open(BULK_FILE, "wt", encoding="utf-8", compresslevel=6) as out:
+    with gzip.open(BULK_FILE, "wt", encoding="utf-8", compresslevel=6, mtime=0) as out:
         for name, gen in GENERATORS:
             count = 0
             skipped_here = 0
