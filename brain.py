@@ -131,7 +131,7 @@ def _eval_calc(node):
 
 def safe_calc(expr):
     """Evaluate a simple arithmetic expression safely. Raises ValueError."""
-    expr = expr.strip()
+    expr = expr.strip().rstrip(".")  # allow a sentence-ending period ("what is 2+2.")
     if not expr:
         raise ValueError("empty")
     if not re.fullmatch(r"[0-9\s\.\+\-\*/\%\(\)]+", expr):
