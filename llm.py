@@ -225,7 +225,7 @@ def _messages(prompt, memory):
     for turn in memory.recent_history(10):
         role = "user" if turn["role"] == "user" else "assistant"
         msgs.append({"role": role, "content": turn["text"]})
-    msgs.append({"role": "user", "content": prompt})
+    if msgs[-1] != {"role": "user", "content": prompt}: msgs.append({"role": "user", "content": prompt})  # history already ends with the recorded prompt; don't send it twice
     return msgs
 
 
