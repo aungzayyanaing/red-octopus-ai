@@ -204,8 +204,8 @@ def respond(text, memory):
     if taught:
         return taught
 
-    # 2. facts the user told it to remember
-    for key, value in memory.data["facts"].items():
+    # 2. facts the user told it to remember (longest key first, so a specific fact like "cat food" is not shadowed by "cat")
+    for key, value in sorted(memory.data["facts"].items(), key=lambda item: len(item[0].strip()), reverse=True):
         if key.strip() and re.search(r"(?<!\w)" + re.escape(key.lower().strip()) + r"(?!\w)", lowered):
             return "%s is %s." % (key, value)
 
